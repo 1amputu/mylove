@@ -1,41 +1,5 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <style>
-      :root {
-        color-scheme: light;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-      }
-      body {
-        margin: 0;
-        padding: 0;
-        font:
-          14px -apple-system,
-          BlinkMacSystemFont,
-          sans-serif;
-        background: #fff;
-        color: #000;
-      }
-      img {
-        max-width: 100%;
-      }
-      [hidden]:not([hidden="until-found" i]) {
-        display: none !important;
-      }
-    </style>
-  </head>
-  <body>
-    <title>Surat Tengah Malam</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Surat Tengah Malam</title>
     <meta name="claude:viewport-fit-sides" content="cover" />
     <meta
       name="claude:search"
@@ -43,7 +7,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;700&family=Caveat:wght@500;700&display=swap"
     />
     <style>
       /* Layout: satu kolom di tengah langit malam; hitung mundur, lalu surat */
@@ -77,9 +41,19 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        z-index: 2;
+        z-index: 0;
       }
+      .bouquet { display: block; width: min(100%, 280px); margin: 8px auto 0; overflow: visible; }
+      .bloom { transform-box: fill-box; transform-origin: center; animation: bloom .9s cubic-bezier(.3,1.5,.5,1) both; }
+      .stem { stroke-dasharray: 1; animation: grow 1s ease-out both; }
+      .wrap { animation: rise .8s ease-out both; }
+      @keyframes bloom { from { transform: scale(0) rotate(-90deg); } }
+      @keyframes grow { from { stroke-dashoffset: 1; } }
+      @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+      @media (prefers-reduced-motion: reduce) { .bloom, .stem, .wrap { animation: none; } }
       main {
+        position: relative;
+        z-index: 1;
         max-width: 34rem;
         margin: 0 auto;
         padding-block: 48px;
@@ -160,6 +134,17 @@
           Georgia,
           serif;
       }
+      article {
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cg%20opacity%3D%22.14%22%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%280%2030%2030%29%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%2860%2030%2030%29%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%28120%2030%2030%29%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%28180%2030%2030%29%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%28240%2030%2030%29%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217.9%22%20rx%3D%229.24%22%20ry%3D%2212.76%22%20fill%3D%22%23ff6f91%22%20transform%3D%22rotate%28300%2030%2030%29%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%226.6%22%20fill%3D%22%23e8a13a%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%280%2090%2085%29%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%2860%2090%2085%29%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%28120%2090%2085%29%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%28180%2090%2085%29%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%28240%2090%2085%29%22/%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2275.65%22%20rx%3D%227.14%22%20ry%3D%229.86%22%20fill%3D%22%239b72e0%22%20transform%3D%22rotate%28300%2090%2085%29%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2285%22%20r%3D%225.1%22%20fill%3D%22%23e8a13a%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%280%2095%2022%29%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%2860%2095%2022%29%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28120%2095%2022%29%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28180%2095%2022%29%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28240%2095%2022%29%22/%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%2217.05%22%20rx%3D%223.78%22%20ry%3D%225.22%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28300%2095%2022%29%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%2222%22%20r%3D%222.6999999999999997%22%20fill%3D%22%23e8a13a%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%280%2025%2095%29%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%2860%2025%2095%29%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%28120%2025%2095%29%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%28180%2025%2095%29%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%28240%2025%2095%29%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2288.95%22%20rx%3D%224.62%22%20ry%3D%226.38%22%20fill%3D%22%23e8a13a%22%20transform%3D%22rotate%28300%2025%2095%29%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2295%22%20r%3D%223.3%22%20fill%3D%22%23e8a13a%22/%3E%3C/g%3E%3C/svg%3E");
+      }
+      .side { position: fixed; top: 0; bottom: 0; width: 72px; z-index: 2; pointer-events: none; }
+      .side.left { left: -22px; }
+      .side.right { right: -22px; transform: scaleX(-1); }
+      #card { padding: 0 30px; }
+      article, article h2, article .sign { font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-style: normal; }
+      article { font-size: 1.45rem; font-weight: 500; line-height: 1.45; }
+      article h2 { font-size: 2rem; font-weight: 700; }
+      article .sign { font-size: 1.8rem; font-weight: 700; }
     </style>
     <canvas id="fx"></canvas>
     <main>
@@ -199,10 +184,10 @@
         surat: [
           "Orang lain menyambut tanggal 1 Januari sebagai tahun baru. Buatku, hari ini hari kamu.",
           "Aku masih ingat pertama kali liat kamu, aku ga terlalu ngeh ya hehe maap tapi semenjak kamu beliin aku nasi itu aku mulai ada perasaan ke kamu. Sejak itu, ada satu hal kecil dari kamu yang selalu bikin aku senyum.",
-          "Terima kasih sudah banyak bantu aku ya ay. Semuanya buatku artinya besar.",
+          "Terima kasih sudah banyak bantu aku ya ay. Semuanya buatku artinya besar. Banyak tantangan yang udah kita lewatin bareng, dan aku bersyukur banget kamu ada di sisi aku.",
           "Di umur yang baru ini, aku doakan kamu sehat, tenang, dan makin dekat dengan impian sama tujuanmu ya sayang. Aku ingin ada di situ, menemani kamu.",
           "Selamat ulang tahun. Aku sayang kamu.",
-          "Aku ga bisa kasih kamu kado yang mahal, tapi aku bisa kasih kamu ini. Semoga kamu suka.",
+          "Aku ga bisa kasih kamu kado yang mahal, tapi aku bisa kasih kamu ini. Semoga kamu suka. :)",
         ],
       };
       const BUKA = new Date("2027-01-01T00:00:00+08:00"); // WITA
@@ -282,21 +267,60 @@
         }
         if (bits.length) requestAnimationFrame(draw);
       }
+      // rangkaian bunga di sisi kiri dan kanan layar
+      function bouquet() {
+        const colors = ["#ff8fa3", "#ffd98a", "#c7a6ff", "#fbf6ef", "#ff6f91"];
+        const count = Math.ceil(innerHeight / 34);
+        ["left", "right"].forEach((side, k) => {
+          let stems = "", heads = "";
+          const H = innerHeight, count = 14;
+          for (let i = 0; i < count; i++) {
+            // tinggi berselang-seling supaya ada yang panjang dan pendek
+            const t = ((i * 5) % count) / (count - 1);
+            const y = H * 0.9 - t * H * 0.84 + (Math.random() - 0.5) * 50;
+            const x = 36 + Math.random() * 26;
+            const r = 12 + ((i * 7) % 5) * 2.5;
+            const col = colors[(i + k * 2) % colors.length];
+            // tangkai menjulur miring dari tepi layar, panjang pendeknya acak
+            const len = 50 + Math.random() * 190, base = 8 + Math.random() * 14;
+            // semua bunga menghadap ke kertas, dengan kemiringan sedikit acak
+            const ang = 55 + Math.random() * 70, rad = ang * Math.PI / 180;
+            const cx = x - Math.sin(rad) * 34, cy = y + Math.cos(rad) * 34;
+            const delay = Math.random() * 1.2;
+            const q = 10 + Math.random() * 26;
+            stems += `<path class="stem" pathLength="1" d="M${base} ${y + len}C${q} ${y + len * 0.55} ${cx} ${cy} ${x} ${y}" fill="none" stroke="#6fbf8b" stroke-width="3.5" stroke-linecap="round" style="animation-delay:${delay}s"/>`;
+            const lx = (base + 3 * q + 3 * cx + x) / 8 + (i % 2 ? 9 : -9), ly = (y + len + 3 * (y + len * 0.55) + 3 * cy + y) / 8;
+            stems += `<g class="bloom" style="animation-delay:${delay + 0.6}s"><ellipse cx="${lx}" cy="${ly}" rx="11" ry="5" fill="#6fbf8b" transform="rotate(${i % 2 ? -35 : 35} ${lx} ${ly})"/></g>`;
+            let petals = "";
+            for (let p = 0; p < 360; p += 60)
+              petals += `<ellipse cx="${x}" cy="${y - r * 0.55}" rx="${r * 0.42}" ry="${r * 0.58}" fill="${col}" stroke="#2b2440" stroke-opacity=".25" transform="rotate(${p} ${x} ${y})"/>`;
+            heads += `<g class="bloom" style="animation-delay:${delay + 0.8 + Math.random()}s"><g transform="translate(${x} ${y}) rotate(${ang}) scale(1 .68) translate(${-x} ${-y})"><ellipse cx="${x}" cy="${y + r * 0.5}" rx="${r * 0.45}" ry="${r * 0.8}" fill="#4f9e6c"/>${petals}<circle cx="${x}" cy="${y - r * 0.2}" r="${r * 0.3}" fill="#e8a13a"/></g></g>`;
+          }
+          const out = stems + heads;
+          const el = document.createElement("div");
+          el.className = "side " + side;
+          el.setAttribute("aria-hidden", "true");
+          el.innerHTML = `<svg width="72" height="${innerHeight}" style="overflow:visible">${out}</svg>`;
+          document.querySelector("main").after(el);
+        });
+      }
+      function resize() { c.width = innerWidth; c.height = innerHeight; }
       $("open").onclick = () => {
         show("card");
+        bouquet();
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        c.width = innerWidth;
-        c.height = innerHeight;
-        let n = 0;
-        burst();
-        draw();
-        const t = setInterval(() => {
+        resize();
+        addEventListener("resize", resize);
+        // kembang api terus menyala selama surat terbuka
+        const fire = () => {
+          if (document.hidden) return;
           const idle = !bits.length;
           burst();
           if (idle) draw();
-          if (++n > 8) clearInterval(t);
-        }, 500);
+        };
+        fire();
+        setInterval(fire, 650);
       };
     </script>
-  </body>
-</html>
+
+</body></html>
