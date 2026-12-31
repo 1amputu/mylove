@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <title>Surat Tengah Malam</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta
+      name="claude:search"
+      content="Kartu ucapan ulang tahun digital berbahasa Indonesia. Hitung mundur menuju tengah malam 1 Januari 2027, lalu surat terbuka dengan kembang api di langit malam."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;700&display=swap"
+    />
+    <style>
+      /* Layout: satu kolom di tengah langit malam; hitung mundur, lalu surat */
+      :root {
+        --sky: #14183a;
+        --sky2: #2a2356;
+        --paper: #fbf6ef;
+        --ink: #2b2440;
+        --moon: #ffd98a;
+        --rose: #ff8fa3;
+        --mist: #c9c6e6;
+        color-scheme: dark;
+      }
+      html {
+        background: var(--sky);
+      }
+      body {
+        min-height: 100vh;
+        background: linear-gradient(var(--sky), var(--sky2));
+        color: var(--paper);
+        font:
+          400 17px/1.7 "Nunito Sans",
+          system-ui,
+          sans-serif;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+      }
+      main {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding-block: 48px;
+        text-align: center;
+      }
+      h1 {
+        font:
+          600 clamp(2rem, 9vw, 3.2rem)/1.15 Fraunces,
+          Georgia,
+          serif;
+        margin: 0.3em 0;
+        text-wrap: balance;
+      }
+      .moon {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        margin: 0 auto 24px;
+        box-shadow: inset -20px 8px 0 0 var(--moon);
+      }
+      p.sub {
+        color: var(--mist);
+      }
+      .count {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 32px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .count b {
+        display: block;
+        font:
+          400 clamp(1.8rem, 10vw, 3rem)/1.2 Fraunces,
+          Georgia,
+          serif;
+        color: var(--moon);
+      }
+      .count span {
+        font-size: 0.85rem;
+        color: var(--mist);
+      }
+      button {
+        font:
+          700 1.05rem "Nunito Sans",
+          sans-serif;
+        background: var(--rose);
+        color: var(--ink);
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 32px;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--moon);
+        outline-offset: 3px;
+      }
+      article {
+        background: var(--paper);
+        color: var(--ink);
+        text-align: left;
+        padding: 32px 24px;
+        border-radius: 4px;
+        margin-top: 28px;
+        box-shadow: 0 20px 50px #0007;
+      }
+      article h2 {
+        font:
+          italic 400 1.6rem/1.3 Fraunces,
+          Georgia,
+          serif;
+        margin: 0 0 1em;
+      }
+      .sign {
+        text-align: right;
+        font:
+          italic 1.3rem Fraunces,
+          Georgia,
+          serif;
+      }
+    </style>
+    <canvas id="fx"></canvas>
+    <main>
+      <div class="moon"></div>
+      <section id="wait">
+        <h1 id="waitTitle"></h1>
+        <p class="sub">
+          Ada surat buat kamu. Baru bisa dibuka tepat pukul 00.00, 1 Januari
+          2027.
+        </p>
+        <div class="count">
+          <div><b id="d">0</b><span>hari</span></div>
+          <div><b id="h">00</b><span>jam</span></div>
+          <div><b id="m">00</b><span>menit</span></div>
+          <div><b id="s">00</b><span>detik</span></div>
+        </div>
+      </section>
+      <section id="ready" hidden>
+        <h1>Sudah waktunya</h1>
+        <p class="sub">Selamat tahun baru, dan selamat bertambah umur.</p>
+        <button id="open">Buka suratnya</button>
+      </section>
+      <section id="card" hidden>
+        <h1 id="title"></h1>
+        <article>
+          <h2 id="greet"></h2>
+          <div id="letter"></div>
+          <p class="sign" id="sign"></p>
+        </article>
+      </section>
+    </main>
+    <script>
+      // ====== GANTI BAGIAN INI ======
+      const ISI = {
+        panggilan: "Jen",
+        namaKamu: "Love",
+        surat: [
+          "Orang lain menyambut tanggal 1 Januari sebagai tahun baru. Buatku, hari ini hari kamu.",
+          "Aku masih ingat pertama kali liat kamu, aku ga terlalu ngeh ya hehe maap tapi semenjak kamu beliin aku nasi itu aku mulai ada perasaan ke kamu. Sejak itu, ada satu hal kecil dari kamu yang selalu bikin aku senyum.",
+          "Terima kasih sudah banyak bantu aku ya ay. Semuanya buatku artinya besar.",
+          "Di umur yang baru ini, aku doakan kamu sehat, tenang, dan makin dekat dengan impian sama tujuanmu ya sayang. Aku ingin ada di situ, menemani kamu.",
+          "Selamat ulang tahun. Aku sayang kamu.",
+          "Aku ga bisa kasih kamu kado yang mahal, tapi aku bisa kasih kamu ini. Semoga kamu suka.",
+        ],
+      };
+      const BUKA = new Date("2027-01-01T00:00:00+08:00"); // WITA
+      // ==============================
+      const $ = (id) => document.getElementById(id);
+      $("waitTitle").textContent = "Sabar ya, " + ISI.panggilan;
+      $("title").textContent = "Selamat ulang tahun, " + ISI.panggilan;
+      $("greet").textContent = "Untuk " + ISI.panggilan + ",";
+      ISI.surat.forEach((t) => {
+        const p = document.createElement("p");
+        p.textContent = t;
+        $("letter").append(p);
+      });
+      $("sign").textContent = "Dari " + ISI.namaKamu;
+
+      let timer;
+      function tick() {
+        const left = Math.max(0, Math.ceil((BUKA - Date.now()) / 1000));
+        const pad = (n) => String(n).padStart(2, "0");
+        $("d").textContent = Math.floor(left / 86400);
+        $("h").textContent = pad(Math.floor(left / 3600) % 24);
+        $("m").textContent = pad(Math.floor(left / 60) % 60);
+        $("s").textContent = pad(left % 60);
+        if (left === 0) {
+          clearInterval(timer);
+          show("ready");
+        }
+      }
+      function show(id) {
+        ["wait", "ready", "card"].forEach((x) => ($(x).hidden = x !== id));
+      }
+      timer = setInterval(tick, 1000);
+      tick();
+      // pratinjau untuk pembuat: tambahkan #intip di ujung link
+      function peek() {
+        if (location.hash === "#intip") {
+          clearInterval(timer);
+          show("ready");
+        }
+      }
+      addEventListener("hashchange", peek);
+      peek();
+
+      const c = $("fx"),
+        g = c.getContext("2d");
+      let bits = [];
+      function burst() {
+        const x = Math.random() * c.width,
+          y = Math.random() * c.height * 0.5 + 40;
+        const col = ["#ffd98a", "#ff8fa3", "#9fd8ff", "#fbf6ef"][
+          (Math.random() * 4) | 0
+        ];
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * 6.283,
+            v = 1 + Math.random() * 3;
+          bits.push({
+            x,
+            y,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v,
+            l: 1,
+            col,
+          });
+        }
+      }
+      function draw() {
+        g.clearRect(0, 0, c.width, c.height);
+        bits = bits.filter((b) => b.l > 0);
+        for (const b of bits) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.03;
+          b.l -= 0.012;
+          g.globalAlpha = Math.max(0, b.l);
+          g.fillStyle = b.col;
+          g.fillRect(b.x, b.y, 3, 3);
+        }
+        if (bits.length) requestAnimationFrame(draw);
+      }
+      $("open").onclick = () => {
+        show("card");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        c.width = innerWidth;
+        c.height = innerHeight;
+        let n = 0;
+        burst();
+        draw();
+        const t = setInterval(() => {
+          const idle = !bits.length;
+          burst();
+          if (idle) draw();
+          if (++n > 8) clearInterval(t);
+        }, 500);
+      };
+    </script>
+  </body>
+</html>
